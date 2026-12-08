@@ -1,0 +1,36 @@
+# ==========================================
+# Binarios e artefatos de compilacao (cobc)
+# ==========================================
+dbregister
+dbregister.exe
+*.o
+*.so
+*.dll
+*.i
+*.lst
+*.c
+*.c.h
+*.c.l*.h
+
+# ==========================================
+# Dados locais persistentes e credenciais
+# ==========================================
+data/auth.cfg
+data/*.dat
+data/*.idx
+data/*.dat.idx
+data/*.log
+data/*.csv
+
+# ==========================================
+# Atalhos locais com caminhos da maquina
+# ==========================================
+DBRegister.desktop
+
+# ==========================================
+# Ambiente, Editor e Sistema Operacional
+# ==========================================
+.vscode/
+.DS_Store
+Thumbs.db
+*~

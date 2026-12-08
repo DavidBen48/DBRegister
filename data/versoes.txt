@@ -1,0 +1,10 @@
+[v0.1.5] - 07/12/2026 (Atual - Testes Iniciais)
+  + Adicionado DBTerminal (Beta: v0.5) com comandos nativos e helpdb
+  + Implementada interface TUI padrao IBM (Preto/Ciano/Verde/Branco)
+  + Integrado banco binario indexado (estoque.dat) com campos COMP-3
+  + Adicionado modulo de autenticacao via data/auth.cfg
+
+[v0.1.0] - 15/11/2026 (Inicio do Projeto)
+  + Definicao da arquitetura modular (main, data, logic, comand)
+  + Prototipo inicial de estrutura de registros e testes de compilacao cobc
+  + Validacao de leitura e escrita sequencial em ambiente Linux
