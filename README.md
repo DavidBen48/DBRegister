@@ -2,8 +2,8 @@
 
 ![COBOL](https://img.shields.io/badge/Language-GnuCOBOL-00FF00?style=for-the-badge&logo=gnu&logoColor=white&labelColor=000000)
 ![Version](https://img.shields.io/badge/Version-0.1.5-00FFFF?style=for-the-badge&labelColor=000000)
-![Storage](https://img.shields.io/badge/Storage-Indexed%20COMP--3-00FF00?style=for-the-badge&labelColor=000000)
-![Interface](https://img.shields.io/badge/UI-TUI%20IBM%20Style-00FFFF?style=for-the-badge&labelColor=000000)
+![Storage](https://img.shields.io/badge/Storage-Indexed_COMP--3-00FF00?style=for-the-badge&labelColor=000000)
+![Interface](https://img.shields.io/badge/UI-TUI_IBM_Style-00FFFF?style=for-the-badge&labelColor=000000)
 
 > **Sistema modular de controle de estoque em COBOL puro**, projetado com foco em estabilidade, baixa latência, precisão financeira (`COMP-3`) e interface TUI inspirada em terminais IBM 3270/ISPF modernizados.
 
