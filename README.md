@@ -107,8 +107,8 @@ Execute sempre a partir da raiz do projeto para manter o mapeamento relativo da 
 
 ## Histórico de Versões
 
-- **`v0.1.5` (Atual — Testes Iniciais):** Adição do DBTerminal (`Beta: v0.5`), interface TUI padrão IBM, banco binário indexado com `COMP-3` e módulo de autenticação via `data/auth.cfg`.
 - **`v0.1.0` (Início do Projeto):** Definição da arquitetura modular (`main`, `data`, `logic`, `comand`), protótipo de registros e testes iniciais de compilação no `cobc`.
+- **`v0.1.5` (Atual — Testes Iniciais):** Adição do DBTerminal (`Beta: v0.5`), interface TUI padrão IBM, banco binário indexado com `COMP-3` e módulo de autenticação via `data/auth.cfg`.
 
 ---
 
