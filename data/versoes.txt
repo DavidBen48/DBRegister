@@ -1,10 +1,17 @@
-[v0.1.5] - 07/12/2026 (Atual - Testes Iniciais)
-  + Adicionado DBTerminal (Beta: v0.5) com comandos nativos e helpdb
+[v0.9.1] - 17/12/2026 (Atual - Padrao Mainframe ISPF)
+  + Layout fechado estilo IBM 3270/ISPF com codigos de painel (PNL)
+  + Fundo 100% preto absoluto (#000000) via ANSI OSC com restauracao
+  + Tabela de estoque com grade e divisorias verticais alinhadas
+  + Comandos do DBTerminal atualizados (db help/estoque/detalhes)
+  + Adicionado modelo data/auth.cfg.example e .gitignore seguro
+
+[v0.1.5] - 07/12/2026 (Testes Iniciais)
+  + Adicionado DBTerminal (Beta: v0.5) com comandos nativos
   + Implementada interface TUI padrao IBM (Preto/Ciano/Verde/Branco)
-  + Integrado banco binario indexado (estoque.dat) com campos COMP-3
+  + Integrado banco binario indexado (estoque.dat) com COMP-3
   + Adicionado modulo de autenticacao via data/auth.cfg
 
 [v0.1.0] - 15/11/2026 (Inicio do Projeto)
   + Definicao da arquitetura modular (main, data, logic, comand)
-  + Prototipo inicial de estrutura de registros e testes de compilacao cobc
+  + Prototipo de estrutura de registros e testes de compilacao cobc
   + Validacao de leitura e escrita sequencial em ambiente Linux

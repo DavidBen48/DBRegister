@@ -6,6 +6,7 @@ WORKING-STORAGE SECTION.
 01  WS-ATIVO                PIC X(01) VALUE "S".
 01  WS-CMD-RAW              PIC X(40) VALUE SPACES.
 01  WS-CMD                  PIC X(40) VALUE SPACES.
+01  WS-LIN                  PIC 9(02) VALUE 09.
 
 01  WS-ACAO-EST             PIC X(10) VALUE "RESUMO    ".
 01  WS-TOT-ITENS            PIC 9(07) VALUE 0.
@@ -23,20 +24,22 @@ INICIO-TERMINAL.
 
     PERFORM UNTIL WS-ATIVO = "N"
         MOVE SPACES TO WS-CMD-RAW WS-CMD
-        DISPLAY "DBT@DBLS>                                                             "
-            AT LINE 22 COL 04 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0 HIGHLIGHT
+        DISPLAY "|                                                                            |"
+            AT LINE 21 COL 02 WITH FOREGROUND-COLOR 3 BACKGROUND-COLOR 0 HIGHLIGHT
+        DISPLAY "DBT ===>"
+            AT LINE 21 COL 05 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0 HIGHLIGHT
         ACCEPT WS-CMD-RAW
-            AT LINE 22 COL 14 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
+            AT LINE 21 COL 14 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
 
         MOVE FUNCTION LOWER-CASE(FUNCTION TRIM(WS-CMD-RAW)) TO WS-CMD
 
         EVALUATE WS-CMD
-            WHEN "helpdb"
-                PERFORM CMD-HELPDB
-            WHEN "statusdb"
-                PERFORM CMD-STATUSDB
-            WHEN "verdb"
-                PERFORM CMD-VERDB
+            WHEN "db help"
+                PERFORM CMD-DB-HELP
+            WHEN "db estoque"
+                PERFORM CMD-DB-ESTOQUE
+            WHEN "db detalhes"
+                PERFORM CMD-DB-DETALHES
             WHEN "limpar"
                 PERFORM TELA-BOAS-VINDAS
             WHEN "sair"
@@ -45,8 +48,8 @@ INICIO-TERMINAL.
                 CONTINUE
             WHEN OTHER
                 PERFORM LIMPAR-AREA-SAIDA
-                DISPLAY "Comando desconhecido. Digite 'helpdb' para listar os comandos."
-                    AT LINE 09 COL 04 WITH FOREGROUND-COLOR 4 BACKGROUND-COLOR 0 HIGHLIGHT
+                DISPLAY "ERRO: Comando nao reconhecido. Digite 'db help' para ajuda."
+                    AT LINE 10 COL 05 WITH FOREGROUND-COLOR 4 BACKGROUND-COLOR 0 HIGHLIGHT
         END-EVALUATE
     END-PERFORM
 
@@ -56,48 +59,61 @@ TELA-BOAS-VINDAS.
     DISPLAY " " AT LINE 01 COL 01 BLANK SCREEN BACKGROUND-COLOR 0
     DISPLAY "+============================================================================+"
         AT LINE 01 COL 02 WITH FOREGROUND-COLOR 3 BACKGROUND-COLOR 0 HIGHLIGHT
-    DISPLAY "|  DBTerminal (Beta: v0.5)  ::  Console Administrativo DBLS Enterprise       |"
-        AT LINE 02 COL 02 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0 HIGHLIGHT
+    DISPLAY "|                                                                            |"
+        AT LINE 02 COL 02 WITH FOREGROUND-COLOR 3 BACKGROUND-COLOR 0 HIGHLIGHT
+    DISPLAY "|                                                                            |"
+        AT LINE 03 COL 02 WITH FOREGROUND-COLOR 3 BACKGROUND-COLOR 0 HIGHLIGHT       
     DISPLAY "+============================================================================+"
-        AT LINE 03 COL 02 WITH FOREGROUND-COLOR 3 BACKGROUND-COLOR 0 HIGHLIGHT
-    DISPLAY " Bem-vindo ao Terminal desenvolvido pelo David Ben."
-        AT LINE 05 COL 04 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0 HIGHLIGHT
-    DISPLAY " Ambiente em fase Beta para futuros comandos basicos de aprimoramento."
-        AT LINE 06 COL 04 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
-    DISPLAY " Digite 'helpdb' para ver os comandos disponiveis ou 'sair' para retornar."
-        AT LINE 07 COL 04 WITH FOREGROUND-COLOR 3 BACKGROUND-COLOR 0
+        AT LINE 04 COL 02 WITH FOREGROUND-COLOR 3 BACKGROUND-COLOR 0 HIGHLIGHT
+
+    PERFORM VARYING WS-LIN FROM 05 BY 1 UNTIL WS-LIN > 19
+        DISPLAY "|                                                                            |"
+            AT LINE WS-LIN COL 02 WITH FOREGROUND-COLOR 3 BACKGROUND-COLOR 0
+    END-PERFORM
+
+    DISPLAY "+============================================================================+"
+        AT LINE 20 COL 02 WITH FOREGROUND-COLOR 3 BACKGROUND-COLOR 0 HIGHLIGHT
+    DISPLAY "|                                                                            |"
+        AT LINE 21 COL 02 WITH FOREGROUND-COLOR 3 BACKGROUND-COLOR 0 HIGHLIGHT
+    DISPLAY "+============================================================================+"
+        AT LINE 22 COL 02 WITH FOREGROUND-COLOR 3 BACKGROUND-COLOR 0 HIGHLIGHT
+
+    DISPLAY "versao: 0.9.1 -> mainframe ISPF"
+        AT LINE 03 COL 46 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0
+    DISPLAY "Desenvolvido por David Ben"
+        AT LINE 03 COL 05 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0
+
+    DISPLAY "Bem-vindo ao Terminal desenvolvido pelo David Ben."
+        AT LINE 05 COL 05 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0 HIGHLIGHT
+    DISPLAY "Ambiente em fase Beta para comandos basicos de aprimoramento."
+        AT LINE 06 COL 05 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
+    DISPLAY "Digite 'db help' para listar comandos ou 'sair' para retornar."
+        AT LINE 07 COL 05 WITH FOREGROUND-COLOR 3 BACKGROUND-COLOR 0
     DISPLAY "+----------------------------------------------------------------------------+"
-        AT LINE 21 COL 02 WITH FOREGROUND-COLOR 3 BACKGROUND-COLOR 0.
+        AT LINE 08 COL 02 WITH FOREGROUND-COLOR 3 BACKGROUND-COLOR 0.
 
 LIMPAR-AREA-SAIDA.
-    DISPLAY "                                                                          " AT LINE 09 COL 03 WITH BACKGROUND-COLOR 0
-    DISPLAY "                                                                          " AT LINE 10 COL 03 WITH BACKGROUND-COLOR 0
-    DISPLAY "                                                                          " AT LINE 11 COL 03 WITH BACKGROUND-COLOR 0
-    DISPLAY "                                                                          " AT LINE 12 COL 03 WITH BACKGROUND-COLOR 0
-    DISPLAY "                                                                          " AT LINE 13 COL 03 WITH BACKGROUND-COLOR 0
-    DISPLAY "                                                                          " AT LINE 14 COL 03 WITH BACKGROUND-COLOR 0
-    DISPLAY "                                                                          " AT LINE 15 COL 03 WITH BACKGROUND-COLOR 0
-    DISPLAY "                                                                          " AT LINE 16 COL 03 WITH BACKGROUND-COLOR 0
-    DISPLAY "                                                                          " AT LINE 17 COL 03 WITH BACKGROUND-COLOR 0
-    DISPLAY "                                                                          " AT LINE 18 COL 03 WITH BACKGROUND-COLOR 0
-    DISPLAY "                                                                          " AT LINE 19 COL 03 WITH BACKGROUND-COLOR 0.
+    PERFORM VARYING WS-LIN FROM 09 BY 1 UNTIL WS-LIN > 19
+        DISPLAY "|                                                                            |"
+            AT LINE WS-LIN COL 02 WITH FOREGROUND-COLOR 3 BACKGROUND-COLOR 0
+    END-PERFORM.
 
-CMD-HELPDB.
+CMD-DB-HELP.
     PERFORM LIMPAR-AREA-SAIDA
     DISPLAY "COMANDOS DISPONIVEIS NO DBTERMINAL:"
-        AT LINE 09 COL 04 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0 HIGHLIGHT
-    DISPLAY "  helpdb    - Exibe esta lista de comandos do DBTerminal"
-        AT LINE 11 COL 04 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
-    DISPLAY "  statusdb  - Calcula e exibe metricas em tempo real do estoque.dat"
-        AT LINE 12 COL 04 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
-    DISPLAY "  verdb     - Mostra detalhes da arquitetura e versao do nucleo"
-        AT LINE 13 COL 04 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
-    DISPLAY "  limpar    - Limpa a tela de saida do console"
-        AT LINE 14 COL 04 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
-    DISPLAY "  sair      - Encerra o DBTerminal e retorna ao menu principal"
-        AT LINE 15 COL 04 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0.
+        AT LINE 10 COL 05 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0 HIGHLIGHT
+    DISPLAY "db help     - Exibe esta lista de comandos do DBTerminal"
+        AT LINE 12 COL 05 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
+    DISPLAY "db estoque  - Exibe metricas em tempo real de data/estoque.dat"
+        AT LINE 13 COL 05 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
+    DISPLAY "db detalhes - Mostra detalhes da arquitetura e versao do sistema"
+        AT LINE 14 COL 05 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
+    DISPLAY "limpar      - Limpa a tela de saida do console"
+        AT LINE 15 COL 05 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
+    DISPLAY "sair        - Encerra o DBTerminal e retorna ao menu principal"
+        AT LINE 16 COL 05 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0.
 
-CMD-STATUSDB.
+CMD-DB-ESTOQUE.
     PERFORM LIMPAR-AREA-SAIDA
     MOVE "RESUMO    " TO WS-ACAO-EST
     CALL "ESTOQUE-MOD" USING WS-ACAO-EST WS-TOT-ITENS WS-TOT-UNIDADES WS-TOT-FINANCEIRO
@@ -106,24 +122,25 @@ CMD-STATUSDB.
     MOVE WS-TOT-UNIDADES   TO WS-UNID-ED
     MOVE WS-TOT-FINANCEIRO TO WS-FIN-ED
 
-    DISPLAY "DIAGNOSTICO DO BANCO DE DADOS (data/estoque.dat):"
-        AT LINE 09 COL 04 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0 HIGHLIGHT
-    DISPLAY "  Registros Cadastrados (SKUs) ..:" AT LINE 11 COL 04 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0
-    DISPLAY WS-ITENS-ED                         AT LINE 11 COL 39 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
-    DISPLAY "  Total de Unidades em Estoque ..:" AT LINE 12 COL 04 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0
-    DISPLAY WS-UNID-ED                          AT LINE 12 COL 39 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
-    DISPLAY "  Valor Total em Estoque (R$) ...:" AT LINE 13 COL 04 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0
-    DISPLAY WS-FIN-ED                           AT LINE 13 COL 39 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0.
+    DISPLAY "DIAGNOSTICO DO ESTOQUE (data/estoque.dat):"
+        AT LINE 10 COL 05 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0 HIGHLIGHT
+    DISPLAY "Registros Cadastrados (SKUs) ..:" AT LINE 12 COL 05 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0
+    DISPLAY FUNCTION TRIM(WS-ITENS-ED)        AT LINE 12 COL 38 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
+    DISPLAY "Total de Unidades em Estoque ..:" AT LINE 13 COL 05 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0
+    DISPLAY FUNCTION TRIM(WS-UNID-ED)         AT LINE 13 COL 38 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
+    DISPLAY "Valor Total em Estoque (R$) ...:" AT LINE 14 COL 05 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0
+    DISPLAY FUNCTION TRIM(WS-FIN-ED)          AT LINE 14 COL 38 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0.
 
-CMD-VERDB.
+
+CMD-DB-DETALHES.
     PERFORM LIMPAR-AREA-SAIDA
-    DISPLAY "INFORMACOES DO SISTEMA:"
-        AT LINE 09 COL 04 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0 HIGHLIGHT
-    DISPLAY "  Sistema  : DBRegister v0.1.5 (testes iniciais)"
-        AT LINE 11 COL 04 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
-    DISPLAY "  Console  : DBTerminal Beta v0.5"
-        AT LINE 12 COL 04 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
-    DISPLAY "  Storage  : COBOL Indexed Binary (COMP-3)"
-        AT LINE 13 COL 04 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
-    DISPLAY "  Autor    : David Ben - DBLS Enterprise"
-        AT LINE 14 COL 04 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0.
+    DISPLAY "Sistema  : DBRegister v0.9.1 (Mainframe ISPF)"
+        AT LINE 12 COL 05 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
+    DISPLAY "versao: 0.9.1 -> mainframe ISPF"
+        AT LINE 03 COL 46 WITH FOREGROUND-COLOR 2 BACKGROUND-COLOR 0
+    DISPLAY "Console  : DBTerminal Beta v0.5"  
+        AT LINE 13 COL 05 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
+    DISPLAY "Storage  : COBOL Indexed Binary (COMP-3)"
+        AT LINE 14 COL 05 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0
+    DISPLAY "Autor    : David Ben - DBLS Enterprise"
+        AT LINE 15 COL 05 WITH FOREGROUND-COLOR 7 BACKGROUND-COLOR 0.
